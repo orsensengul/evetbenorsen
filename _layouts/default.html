@@ -3,25 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}Evet ben Orsen!</title>
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.ozet | default: site.description }}">
-  <meta name="theme-color" content="#0d1f2d">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
-  <header class="ust-bar">
-    <div class="sar">
-      <a class="marka" href="{{ '/' | relative_url }}">Evet ben <em>Orsen!</em></a>
-      <a class="yt-btn" href="{{ site.youtube }}" target="_blank" rel="noopener">{% include ikon.html ad="yt" %}<span>YouTube</span></a>
-    </div>
+  <header class="top">
+    <a class="logo" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <a class="yt" href="{{ site.youtube }}" target="_blank" rel="noopener">YouTube ↗</a>
   </header>
-  <main class="sar">{{ content }}</main>
-  <footer class="sar alt-bar">
-    <span>Evet ben <em>Orsen!</em> · Videolardaki komut ve dosyalar</span>
-    <a href="{{ site.youtube }}" target="_blank" rel="noopener">Kanala abone ol →</a>
-  </footer>
+  <main>{{ content }}</main>
+  <footer>Videolardaki komutları buradan kopyalayabilirsin.</footer>
+  <script>
+    document.querySelectorAll('.icerik pre').forEach(function (pre) {
+      var btn = document.createElement('button');
+      btn.className = 'kopyala';
+      btn.textContent = 'Kopyala';
+      btn.onclick = function () {
+        navigator.clipboard.writeText(pre.innerText).then(function () {
+          btn.textContent = 'Kopyalandı ✓';
+          setTimeout(function () { btn.textContent = 'Kopyala'; }, 1500);
+        });
+      };
+      pre.parentNode.insertBefore(btn, pre);
+    });
+  </script>
 </body>
 </html>
