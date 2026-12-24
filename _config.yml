@@ -1,0 +1,16 @@
+title: evetbenorsen
+description: YouTube videolarımda paylaştığım komutlar — kopyala, kullan.
+youtube: https://www.youtube.com/@evetbenorsen
+
+collections:
+  komutlar:
+    output: true
+    permalink: /komut/:name/
+
+defaults:
+  - scope: { type: komutlar }
+    values: { layout: komut }
+
+markdown: kramdown
+
+exclude: [README.md]

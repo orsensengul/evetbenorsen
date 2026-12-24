@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<h1>Komutlar</h1>
+<p class="alt">{{ site.description }}</p>
+<input id="ara" type="search" placeholder="Komut ara…" autocomplete="off">
+<ul class="liste" id="liste">
+  {% assign komutlar = site.komutlar | sort: "tarih" | reverse %}
+  {% for k in komutlar %}
+  <li data-ara="{{ k.title | downcase }} {{ k.ozet | downcase }}">
+    <a href="{{ k.url | relative_url }}">
+      <strong>{{ k.title }}</strong>
+      {% if k.ozet %}<span>{{ k.ozet }}</span>{% endif %}
+    </a>
+    {% if k.tarih %}<time>{{ k.tarih | date: "%d.%m.%Y" }}</time>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+<p id="bos" class="alt" hidden>Eşleşen komut yok.</p>
+<script>
+  var ara = document.getElementById('ara');
+  ara.addEventListener('input', function () {
+    var q = ara.value.toLocaleLowerCase('tr'), n = 0;
+    document.querySelectorAll('#liste li').forEach(function (li) {
+      var ok = li.dataset.ara.toLocaleLowerCase('tr').indexOf(q) > -1;
+      li.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById('bos').hidden = n > 0;
+  });
+</script>

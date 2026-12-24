@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.ozet | default: site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <a class="yt" href="{{ site.youtube }}" target="_blank" rel="noopener">YouTube ↗</a>
+  </header>
+  <main>{{ content }}</main>
+  <footer>Videolardaki komutları buradan kopyalayabilirsin.</footer>
+  <script>
+    document.querySelectorAll('.icerik pre').forEach(function (pre) {
+      var btn = document.createElement('button');
+      btn.className = 'kopyala';
+      btn.textContent = 'Kopyala';
+      btn.onclick = function () {
+        navigator.clipboard.writeText(pre.innerText).then(function () {
+          btn.textContent = 'Kopyalandı ✓';
+          setTimeout(function () { btn.textContent = 'Kopyala'; }, 1500);
+        });
+      };
+      pre.parentNode.insertBefore(btn, pre);
+    });
+  </script>
+</body>
+</html>
