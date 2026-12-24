@@ -1,29 +1,41 @@
 ---
 layout: default
 ---
-<h1>Videolar</h1>
-<p class="alt">{{ site.description }}</p>
-<input id="ara" type="search" placeholder="Video ara…" autocomplete="off">
-<ul class="liste" id="liste">
-  {% assign videolar = site.videolar | sort: "tarih" | reverse %}
+<section class="hero">
+  <p class="etiket">Komut &amp; dosya arşivi</p>
+  <h1>Videolarda gördüğün her şey, <em>tek tıkla</em> burada.</h1>
+  <p class="hero-alt">YouTube videolarımda paylaştığım promptları ve şablonları kopyala ya da indir.</p>
+</section>
+
+{% assign videolar = site.videolar | sort: "tarih" | reverse %}
+<div class="liste-ust">
+  <h2>Videolar <span class="sayac">{{ videolar.size }}</span></h2>
+  <input id="ara" type="search" placeholder="Ara…" autocomplete="off" aria-label="Video ara">
+</div>
+
+<ul class="izgara" id="liste">
   {% for v in videolar %}
   {% assign yid = v.video | split: "v=" | last | split: "&" | first | split: "?" | first | split: "/" | last %}
   {% assign klasor = "/dosyalar/" | append: v.slug | append: "/" %}
   {% assign sayi = 0 %}
   {% for f in site.static_files %}{% if f.path contains klasor %}{% assign sayi = sayi | plus: 1 %}{% endif %}{% endfor %}
   <li data-ara="{{ v.title | downcase }} {{ v.ozet | downcase }}">
-    <a href="{{ v.url | relative_url }}">
-      {% if v.video %}<img src="https://i.ytimg.com/vi/{{ yid }}/mqdefault.jpg" alt="" loading="lazy">{% endif %}
-      <div>
+    <a class="vkart" href="{{ v.url | relative_url }}">
+      <div class="kapak">
+        {% if v.video %}<img src="https://i.ytimg.com/vi/{{ yid }}/hqdefault.jpg" alt="" loading="lazy">
+        {% else %}<div class="kapak-yazi"><span>{{ v.title }}</span></div>{% endif %}
+        {% if sayi > 0 %}<span class="rozet">{{ sayi }} dosya</span>{% endif %}
+      </div>
+      <div class="vkart-govde">
         <strong>{{ v.title }}</strong>
         {% if v.ozet %}<span>{{ v.ozet }}</span>{% endif %}
-        <small>{% if v.tarih %}{{ v.tarih | date: "%d.%m.%Y" }}{% endif %}{% if sayi > 0 %} · {{ sayi }} dosya{% endif %}</small>
+        <small>{% if v.tarih %}{{ v.tarih | date: "%d.%m.%Y" }}{% endif %}<b>Dosyaları aç {% include ikon.html ad="ok" %}</b></small>
       </div>
     </a>
   </li>
   {% endfor %}
 </ul>
-<p id="bos" class="alt" hidden>Eşleşen video yok.</p>
+<p id="bos" class="bos" hidden>Eşleşen video yok.</p>
 <script>
   var ara = document.getElementById('ara');
   ara.addEventListener('input', function () {

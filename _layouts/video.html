@@ -5,98 +5,44 @@ layout: default
 {% assign klasor = "/dosyalar/" | append: page.slug | append: "/" %}
 {% assign tanimli = "|" %}
 {% for d in page.dosyalar %}{% assign tanimli = tanimli | append: d.dosya | append: "|" %}{% endfor %}
-{% capture ikon_kod %}<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>{% endcapture %}
-{% capture ikon_kopya %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>{% endcapture %}
-{% capture ikon_indir %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>{% endcapture %}
+{% assign sayi = 0 %}
+{% for f in site.static_files %}{% if f.path contains klasor %}{% assign sayi = sayi | plus: 1 %}{% endif %}{% endfor %}
 
 <a class="geri" href="{{ '/' | relative_url }}">← Tüm videolar</a>
 
-<section class="kart">
-  <p class="ust">EVET BEN ORSEN!</p>
+<section class="vhero">
+  <p class="etiket">Evet ben Orsen!</p>
   <h1>{{ page.title }}</h1>
-  {% if page.ozet %}<p class="sari">{{ page.ozet }}</p>{% endif %}
-  {% if page.video %}
-  <div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/{{ yid }}" title="{{ page.title }}" loading="lazy" allowfullscreen></iframe></div>
-  {% endif %}
-  {% assign govde = content | strip %}{% if govde != "" %}<div class="icerik">{{ content }}</div>{% endif %}
-
-  <div class="dosyalar">
-    {% for d in page.dosyalar %}
-      {% assign yol = klasor | append: d.dosya %}
-      {% assign ext = d.dosya | split: "." | last | upcase %}
-      <div class="dosya" data-url="{{ yol | relative_url }}" data-ad="{{ d.dosya }}">
-        <div class="baslik">{{ ikon_kod }}<strong>{{ d.baslik | default: d.dosya }}</strong></div>
-        {% if d.aciklama %}<p>{{ d.aciklama }}</p>{% endif %}
-        <div class="eylem">
-          <button class="kopyala" type="button">{{ ikon_kopya }}<span>Kopyala</span></button>
-          <a href="{{ yol | relative_url }}" download>{{ ikon_indir }}<span>{{ ext }} indir</span></a>
-        </div>
-      </div>
-    {% endfor %}
-    {% for f in site.static_files %}
-      {% assign aranan = "|" | append: f.name | append: "|" %}
-      {% if f.path contains klasor %}{% unless tanimli contains aranan %}
-      {% assign ext = f.extname | remove: "." | upcase %}
-      <div class="dosya" data-url="{{ f.path | relative_url }}" data-ad="{{ f.name }}">
-        <div class="baslik">{{ ikon_kod }}<strong>{{ f.name }}</strong></div>
-        <div class="eylem">
-          <button class="kopyala" type="button">{{ ikon_kopya }}<span>Kopyala</span></button>
-          <a href="{{ f.path | relative_url }}" download>{{ ikon_indir }}<span>{{ ext }} indir</span></a>
-        </div>
-      </div>
-      {% endunless %}{% endif %}
-    {% endfor %}
-  </div>
-
-  <button class="hepsi" type="button" data-zip="{{ page.slug }}.zip">{{ ikon_indir }}<span>Tüm dosyaları indir</span></button>
+  {% if page.ozet %}<p class="vhero-alt">{{ page.ozet }}</p>{% endif %}
+  <p class="meta">
+    {% if page.tarih %}<span>{{ page.tarih | date: "%d.%m.%Y" }}</span>{% endif %}
+    {% if sayi > 0 %}<span>{{ sayi }} dosya</span>{% endif %}
+    {% if page.video %}<a href="{{ page.video }}" target="_blank" rel="noopener">{% include ikon.html ad="yt" %} Videoyu izle</a>{% endif %}
+  </p>
 </section>
 
-<script>
-(function () {
-  var kartlar = [].slice.call(document.querySelectorAll('.dosya'));
-  if (!kartlar.length) document.querySelector('.hepsi').hidden = true;
+{% if page.video %}
+<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/{{ yid }}" title="{{ page.title }}" loading="lazy" allowfullscreen></iframe></div>
+{% endif %}
+{% assign govde = content | strip %}{% if govde != "" %}<div class="icerik">{{ content }}</div>{% endif %}
 
-  kartlar.forEach(function (k) {
-    var btn = k.querySelector('.kopyala'), yazi = btn.querySelector('span');
-    btn.onclick = function () {
-      fetch(k.dataset.url).then(function (r) { return r.text(); })
-        .then(function (t) { return navigator.clipboard.writeText(t); })
-        .then(function () { yazi.textContent = 'Kopyalandı ✓'; setTimeout(function () { yazi.textContent = 'Kopyala'; }, 1500); });
-    };
-  });
+<div class="dosyalar">
+  {% for d in page.dosyalar %}
+    {% assign yol = klasor | append: d.dosya %}
+    {% assign ext = d.dosya | split: "." | last | upcase %}
+    {% include dosya.html url=yol ad=d.dosya baslik=d.baslik aciklama=d.aciklama ext=ext %}
+  {% endfor %}
+  {% for f in site.static_files %}
+    {% assign aranan = "|" | append: f.name | append: "|" %}
+    {% if f.path contains klasor %}{% unless tanimli contains aranan %}
+      {% assign ext = f.extname | remove: "." | upcase %}
+      {% include dosya.html url=f.path ad=f.name baslik=f.name ext=ext %}
+    {% endunless %}{% endif %}
+  {% endfor %}
+</div>
 
-  // Bağımlılıksız ZIP (sıkıştırmasız)
-  var crcT = (function () { var t = [], c; for (var n = 0; n < 256; n++) { c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
-  function crc32(b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = crcT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
-  function zip(dosyalar) {
-    var enc = new TextEncoder(), parcalar = [], merkez = [], ofs = 0;
-    function u16(v) { return [v & 255, (v >> 8) & 255]; }
-    function u32(v) { return [v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >>> 24) & 255]; }
-    dosyalar.forEach(function (d) {
-      var ad = enc.encode(d.ad), veri = d.veri, crc = crc32(veri);
-      var ortak = [].concat(u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(veri.length), u32(veri.length), u16(ad.length), u16(0));
-      var yerel = new Uint8Array([].concat(u32(0x04034b50), ortak));
-      parcalar.push(yerel, ad, veri);
-      merkez.push(new Uint8Array([].concat(u32(0x02014b50), u16(20), ortak, u16(0), u16(0), u16(0), u32(0), u32(ofs))), ad);
-      ofs += yerel.length + ad.length + veri.length;
-    });
-    var mBoy = merkez.reduce(function (s, p) { return s + p.length; }, 0);
-    var son = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0), u16(dosyalar.length), u16(dosyalar.length), u32(mBoy), u32(ofs), u16(0)));
-    return new Blob(parcalar.concat(merkez, [son]), { type: 'application/zip' });
-  }
+{% if sayi > 1 %}
+<button class="hepsi" type="button" data-zip="{{ page.slug }}.zip">{% include ikon.html ad="indir" %}<span>Tüm dosyaları indir</span><small>.zip</small></button>
+{% endif %}
 
-  var hepsi = document.querySelector('.hepsi');
-  hepsi.onclick = function () {
-    var yazi = hepsi.querySelector('span'); yazi.textContent = 'Hazırlanıyor…';
-    Promise.all(kartlar.map(function (k) {
-      return fetch(k.dataset.url).then(function (r) { return r.arrayBuffer(); })
-        .then(function (b) { return { ad: k.dataset.ad, veri: new Uint8Array(b) }; });
-    })).then(function (l) {
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(zip(l)); a.download = hepsi.dataset.zip;
-      document.body.appendChild(a); a.click(); a.remove();
-      yazi.textContent = 'Tüm dosyaları indir';
-    });
-  };
-})();
-</script>
+<script src="{{ '/assets/video.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
