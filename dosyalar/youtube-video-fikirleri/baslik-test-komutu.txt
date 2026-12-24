@@ -1,8 +1,0 @@
-Aşağıdaki 5 video başlığını tıklanma potansiyeline göre 1-10 arası puanla,
-her biri için neden o puanı verdiğini tek cümleyle açıkla ve en iyisini daha da güçlendir:
-
-1. [BAŞLIK 1]
-2. [BAŞLIK 2]
-3. [BAŞLIK 3]
-4. [BAŞLIK 4]
-5. [BAŞLIK 5]

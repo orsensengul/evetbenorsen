@@ -1,47 +1,48 @@
-:root { --bg:#0b0b0d; --kart:#16151a; --cizgi:#2f2e35; --fg:#f2f2f2; --mut:#a9a8b0; --sari:#f6d25c; }
+:root { --bg:#f5f4f4; --kart:#ffffff; --cizgi:rgba(27,69,104,.14); --fg:#1b4568; --mut:rgba(27,69,104,.72); --sari:#ff6b4a; --yumusak:rgba(27,69,104,.85); --kod:#f5f4f4; --golge:0 20px 35px rgba(27,69,104,.08); }
+@media (prefers-color-scheme: dark) { :root { --bg:#0d1f2d; --kart:#162534; --cizgi:rgba(255,255,255,.12); --fg:#f5f4f4; --mut:rgba(200,218,232,.72); --yumusak:#c8dae8; --kod:#0d1f2d; --golge:none; } }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 "Albert Sans",system-ui,-apple-system,"Segoe UI",sans-serif; }
 main, .top, footer { max-width:820px; margin:0 auto; padding:0 20px; }
 .top { display:flex; justify-content:space-between; align-items:center; padding-top:24px; padding-bottom:20px; }
-.logo { font-weight:700; font-size:18px; color:var(--fg); text-decoration:none; letter-spacing:.02em; }
+.logo { font-family:"DM Serif Display",Georgia,serif; font-weight:400; font-size:24px; color:var(--fg); text-decoration:none; letter-spacing:.02em; }
 .yt { color:var(--sari); text-decoration:none; font-weight:600; }
 a { color:var(--sari); }
-h1 { font-size:34px; margin:10px 0 6px; line-height:1.2; }
+h1 { font-family:"DM Serif Display",Georgia,serif; font-weight:400; font-size:42px; margin:8px 0 6px; line-height:1.15; }
 .alt { color:var(--mut); margin-top:0; }
 .geri { display:inline-block; text-decoration:none; font-size:14px; color:var(--mut); margin-bottom:14px; }
 
 /* Ana sayfa */
 #ara { width:100%; padding:12px 14px; font-size:16px; border:1px solid var(--cizgi); border-radius:12px; background:var(--kart); color:var(--fg); margin:16px 0; }
 .liste { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
-.liste a { display:flex; gap:16px; align-items:center; text-decoration:none; color:var(--fg); background:var(--kart); border:1px solid var(--cizgi); border-radius:16px; padding:12px; }
+.liste a { box-shadow:var(--golge); display:flex; gap:16px; align-items:center; text-decoration:none; color:var(--fg); background:var(--kart); border:1px solid var(--cizgi); border-radius:16px; padding:12px; }
 .liste a:hover { border-color:var(--sari); }
 .liste img { width:160px; aspect-ratio:16/9; object-fit:cover; border-radius:10px; flex-shrink:0; background:var(--cizgi); }
-.liste strong { font-size:17px; }
+.liste strong { font-size:18px; font-weight:600; }
 .liste span { display:block; color:var(--sari); font-size:14px; }
 .liste small { color:var(--mut); font-size:13px; }
 @media (max-width:520px) { .liste img { width:110px; } }
 
 /* Video kartı */
-.kart { background:var(--kart); border:1px solid var(--cizgi); border-radius:24px; padding:28px 28px 32px; }
-.ust { margin:0; color:var(--mut); font-size:15px; letter-spacing:.03em; }
-.sari { color:var(--sari); font-size:20px; margin:4px 0 20px; }
+.kart { background:var(--kart); box-shadow:var(--golge); border:1px solid var(--cizgi); border-radius:24px; padding:28px 28px 32px; }
+.ust { margin:0; color:var(--mut); font-size:13px; font-weight:600; letter-spacing:.12em; }
+.sari { color:var(--sari); font-size:20px; font-weight:500; margin:4px 0 20px; }
 .embed { position:relative; aspect-ratio:16/9; margin:0 0 20px; border-radius:16px; overflow:hidden; background:#000; }
 .embed iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 .icerik { color:var(--mut); margin-bottom:16px; }
 .dosyalar { display:grid; gap:14px; }
 .dosya { border:1px solid var(--cizgi); border-radius:18px; padding:20px 24px; }
 .dosya .baslik { display:flex; align-items:center; gap:14px; }
-.dosya .baslik strong { font-size:20px; }
+.dosya .baslik strong { font-size:20px; font-weight:600; }
 .ikon { width:22px; height:22px; color:var(--sari); flex-shrink:0; }
-.dosya p { margin:6px 0 0 36px; color:#d6d5dc; }
+.dosya p { margin:6px 0 0 36px; color:var(--yumusak); }
 .eylem { display:flex; gap:24px; margin-top:10px; }
-.eylem button, .eylem a { display:inline-flex; align-items:center; gap:7px; background:none; border:0; padding:0; color:#d6d5dc; font:inherit; font-size:16px; cursor:pointer; text-decoration:none; }
+.eylem button, .eylem a { display:inline-flex; align-items:center; gap:7px; background:none; border:0; padding:0; color:var(--yumusak); font:inherit; font-size:16px; font-weight:500; cursor:pointer; text-decoration:none; }
 .eylem button:hover, .eylem a:hover { color:var(--sari); }
 .eylem svg, .hepsi svg { width:18px; height:18px; }
-.hepsi { display:flex; justify-content:center; align-items:center; gap:10px; width:100%; margin-top:18px; padding:18px; background:var(--sari); color:#17161b; border:0; border-radius:16px; font:inherit; font-size:20px; font-weight:700; cursor:pointer; }
+.hepsi { display:flex; justify-content:center; align-items:center; gap:10px; width:100%; margin-top:18px; padding:18px; background:var(--sari); color:#fff; border:0; border-radius:16px; font:inherit; font-size:19px; font-weight:700; cursor:pointer; }
 .hepsi:hover { filter:brightness(1.05); }
 @media (max-width:520px) { .kart { padding:20px 16px 24px; } .dosya { padding:16px; } .dosya p { margin-left:0; } h1 { font-size:28px; } }
 
 footer { color:var(--mut); font-size:13px; padding-top:40px; padding-bottom:32px; }
-.icerik pre { background:#0f0f12; border:1px solid var(--cizgi); border-radius:12px; padding:16px; white-space:pre-wrap; font-size:14px; color:var(--fg); margin-top:0; }
-.icerik > .kopyala { display:block; margin:12px 0 6px auto; background:var(--sari); color:#17161b; border:0; border-radius:8px; padding:6px 14px; font-weight:600; cursor:pointer; }
+.icerik pre { background:var(--kod); border:1px solid var(--cizgi); border-radius:12px; padding:16px; white-space:pre-wrap; font-size:14px; color:var(--fg); margin-top:0; }
+.icerik > .kopyala { display:block; margin:12px 0 6px auto; background:var(--sari); color:#fff; border:0; border-radius:8px; padding:6px 14px; font-weight:600; cursor:pointer; }
