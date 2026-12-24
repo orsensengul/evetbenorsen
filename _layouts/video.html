@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{% assign yid = page.video | split: "v=" | last | split: "&" | first | split: "?" | first | split: "/" | last %}
+{% assign klasor = "/dosyalar/" | append: page.slug | append: "/" %}
+<article>
+  <a class="geri" href="{{ '/' | relative_url }}">← Tüm videolar</a>
+  <h1>{{ page.title }}</h1>
+  <p class="meta">
+    {% if page.tarih %}{{ page.tarih | date: "%d.%m.%Y" }}{% endif %}
+    {% if page.video %} · <a href="{{ page.video }}" target="_blank" rel="noopener">YouTube'da izle ↗</a>{% endif %}
+  </p>
+  {% if page.video %}
+  <div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/{{ yid }}" title="{{ page.title }}" loading="lazy" allowfullscreen></iframe></div>
+  {% endif %}
+  <div class="icerik">{{ content }}</div>
+
+  {% assign sayi = 0 %}
+  {% for f in site.static_files %}{% if f.path contains klasor %}{% assign sayi = sayi | plus: 1 %}{% endif %}{% endfor %}
+  {% if sayi > 0 %}
+  <h2>Dosyalar</h2>
+  <div class="dosyalar">
+    {% for f in site.static_files %}{% if f.path contains klasor %}
+    <section class="dosya" data-url="{{ f.path | relative_url }}" data-ext="{{ f.extname | downcase }}">
+      <header>
+        <span class="ad">{{ f.name }}</span>
+        <span class="eylem">
+          <button class="kopyala" hidden>Kopyala</button>
+          <a class="indir" href="{{ f.path | relative_url }}" download>İndir</a>
+        </span>
+      </header>
+      <pre hidden></pre>
+    </section>
+    {% endif %}{% endfor %}
+  </div>
+  {% endif %}
+</article>
+<script>
+  var metin = ['.txt','.md','.py','.js','.ts','.sh','.json','.csv','.yml','.yaml','.html','.css','.ps1','.bat','.xml','.sql','.prompt'];
+  document.querySelectorAll('.dosya').forEach(function (d) {
+    if (metin.indexOf(d.dataset.ext) < 0) return;
+    fetch(d.dataset.url).then(function (r) { return r.text(); }).then(function (t) {
+      var pre = d.querySelector('pre'), btn = d.querySelector('.kopyala');
+      pre.textContent = t; pre.hidden = false; btn.hidden = false;
+      btn.onclick = function () {
+        navigator.clipboard.writeText(t).then(function () {
+          btn.textContent = 'Kopyalandı ✓';
+          setTimeout(function () { btn.textContent = 'Kopyala'; }, 1500);
+        });
+      };
+    });
+  });
+</script>

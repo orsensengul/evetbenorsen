@@ -1,22 +1,28 @@
-# evetbenorsen — komutlar
+# evetbenorsen — video dosyaları
 
-YouTube videolarında paylaşılan komutlar (prompt'lar). GitHub Pages ile yayınlanır.
+YouTube videolarında paylaşılan komutlar ve dosyalar, video video. GitHub Pages ile yayınlanır:
+https://orsensengul.github.io/evetbenorsen/
 
-## Yeni komut ekleme
+## Yeni video ekleme
 
-1. `_komutlar/` klasörüne yeni bir `.md` dosyası ekle (örn. `video-fikri-uretici.md`). Dosya adı adres olur: `/komut/video-fikri-uretici/`
-2. Üstüne şu bilgileri yaz:
+Her video için bir **kısa ad** seç, örn. `claude-ile-otomasyon`. Bu ad iki yerde aynı olmalı:
 
-```
----
-title: Komutun adı
-ozet: Tek cümlelik açıklama
-video: https://www.youtube.com/watch?v=...
-tarih: 2026-12-24
----
-```
+1. **Video sayfası:** `_videolar/claude-ile-otomasyon.md`
 
-3. Altına açıklamanı yaz, komutun kendisini ```` ```text ```` bloğu içine koy — sitede otomatik "Kopyala" butonu çıkar.
-4. Commit + push. Site 1–2 dakikada güncellenir.
+   ```
+   ---
+   title: Claude ile otomasyon
+   ozet: Tek cümlelik açıklama
+   video: https://www.youtube.com/watch?v=...
+   tarih: 2026-12-24
+   ---
 
-> Komut içinde `{{ }}` ya da `{% %}` geçiyorsa bloğu `{% raw %}` … `{% endraw %}` arasına al.
+   Videoyla ilgili açıklama (isteğe bağlı).
+   ```
+
+2. **Dosyalar:** `dosyalar/claude-ile-otomasyon/` klasörüne istediğin dosyaları koy
+   (`.txt`, `.md`, `.py`, `.json`, `.zip`, `.pdf` …). Hepsi video sayfasında otomatik listelenir;
+   metin dosyaları sayfada gösterilir ve **Kopyala** butonu çıkar, diğerleri **İndir** ile alınır.
+
+Commit + push → 1–2 dakikada yayında. Video açıklamasına verilecek link:
+`https://orsensengul.github.io/evetbenorsen/claude-ile-otomasyon/`

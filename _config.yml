@@ -1,15 +1,15 @@
 title: evetbenorsen
-description: YouTube videolarımda paylaştığım komutlar — kopyala, kullan.
+description: YouTube videolarımda paylaştığım komutlar ve dosyalar — video video.
 youtube: https://www.youtube.com/@evetbenorsen
 
 collections:
-  komutlar:
+  videolar:
     output: true
-    permalink: /komut/:name/
+    permalink: /:name/
 
 defaults:
-  - scope: { type: komutlar }
-    values: { layout: komut }
+  - scope: { type: videolar }
+    values: { layout: video }
 
 markdown: kramdown
 
